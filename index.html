@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>代理式人工智慧炒作週期 2026 ｜ Hype Cycle Report — Vol. 01</title>
+<meta name="description" content="Gartner 代理式人工智慧炒作週期報告 — 編輯視覺版" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,WONK@0,9..144,320..600,0..1;1,9..144,320..600,0..1&family=Noto+Serif+TC:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper: oklch(96.5% 0.012 82);
+  --paper-2: oklch(93.5% 0.018 82);
+  --rule: oklch(78% 0.025 80);
+  --ink: oklch(20% 0.028 262);
+  --ink-soft: oklch(35% 0.024 262);
+  --ink-mute: oklch(52% 0.018 262);
+  --accent: oklch(54% 0.162 42);        /* oxidized copper / terracotta */
+  --accent-deep: oklch(42% 0.16 38);
+  --accent-light: oklch(68% 0.145 58);  /* for text on dark surfaces */
+  --accent-wash: oklch(92% 0.05 60);
+  --sage: oklch(58% 0.08 170);
+  --sage-wash: oklch(92% 0.028 170);
+  --flag: oklch(64% 0.17 80);           /* mustard flag */
+  --max-w: 1360px;
+  --gutter: clamp(20px, 3.6vw, 56px);
+  --step--1: clamp(.8rem, .76rem + .15vw, .9rem);
+  --step-0:  clamp(.95rem, .9rem + .2vw, 1.05rem);
+  --step-1:  clamp(1.05rem, 1rem + .3vw, 1.2rem);
+  --step-2:  clamp(1.3rem, 1.15rem + .6vw, 1.55rem);
+  --step-3:  clamp(1.8rem, 1.4rem + 1.4vw, 2.4rem);
+  --step-4:  clamp(2.4rem, 1.8rem + 2.6vw, 3.6rem);
+  --step-5:  clamp(3.2rem, 2.2rem + 4vw, 5.6rem);
+  --step-6:  clamp(4.4rem, 2.6rem + 7vw, 8.4rem);
+  --step-7:  clamp(6rem, 3rem + 10vw, 12rem);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+body{
+  font-family: "Noto Serif TC", "Fraunces", ui-serif, Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: var(--step-0);
+  line-height: 1.62;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 800px at 90% -10%, oklch(92% 0.035 60 / .45), transparent 60%),
+    radial-gradient(800px 600px at -10% 110%, oklch(92% 0.028 180 / .35), transparent 60%),
+    var(--paper);
+  overflow-x: hidden;
+}
+/* paper grain */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    radial-gradient(circle at 25% 35%, oklch(30% 0.02 262 / .022) 0 1px, transparent 1.2px),
+    radial-gradient(circle at 75% 65%, oklch(30% 0.02 262 / .02) 0 1px, transparent 1.2px);
+  background-size: 3px 3px, 5px 5px;
+  mix-blend-mode: multiply;
+  opacity: .9;
+}
+main, header, section, footer{position:relative; z-index:1}
+
+::selection{ background: var(--accent); color: var(--paper); }
+
+a{ color: var(--ink); text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 3px; }
+a:hover{ color: var(--accent-deep); }
+
+/* ===== Accessibility: focus & skip link ===== */
+:focus{ outline: none; }
+:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+button:focus-visible,
+.chip:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 3px 3px 0 var(--accent);
+}
+.skip-link{
+  position: absolute; left: -9999px; top: 10px;
+  background: var(--ink); color: var(--paper);
+  padding: 12px 18px;
+  font: 500 .9rem "Inter Tight", "Noto Serif TC", sans-serif;
+  letter-spacing: .08em;
+  z-index: 100;
+  text-decoration: none;
+}
+.skip-link:focus{
+  left: 16px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.sr-only{
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ===== Shared editorial accent emphasis (normalized from inline) ===== */
+.em-accent{
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+
+.mono{ font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: .02em; }
+.meta{ font-family: "Inter Tight", system-ui, sans-serif; font-size: var(--step--1); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); }
+.display{
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-variation-settings: "opsz" 144, "WONK" 0;
+  font-weight: 420;
+  letter-spacing: -0.02em;
+  line-height: .98;
+}
+.display-italic{ font-family: "Fraunces", serif; font-style: italic; font-variation-settings: "opsz" 144, "WONK" 1; }
+.kicker{ font-family: "Inter Tight", sans-serif; letter-spacing:.24em; text-transform:uppercase; font-size: .72rem; color: var(--accent-deep); }
+
+.wrap{ max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ============ MASTHEAD ============ */
+.masthead{
+  padding: 14px var(--gutter) 10px;
+  border-bottom: 1px solid var(--rule);
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.masthead .left, .masthead .right{ display:flex; gap:18px; align-items:center; }
+.masthead .right{ justify-content:flex-end; }
+.masthead .seal{
+  font-family: "Fraunces", serif;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+  font-weight: 600; font-style: italic;
+  font-size: 1.3rem;
+  letter-spacing: -.01em;
+}
+.masthead .seal em{ color: var(--accent-deep); font-style: italic; }
+.masthead .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block; }
+
+/* ============ COVER ============ */
+.cover{
+  padding: clamp(24px, 5vw, 72px) 0 clamp(40px, 6vw, 96px);
+  border-bottom: 1px solid var(--rule);
+}
+.cover .supra{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  align-items: end;
+  padding-bottom: clamp(20px, 3vw, 40px);
+  border-bottom: 1px dashed var(--rule);
+}
+.cover .supra .vol{ grid-column: span 4; }
+.cover .supra .issue{ grid-column: 5 / span 4; text-align:center; }
+.cover .supra .date{ grid-column: 9 / span 4; text-align:right; }
+.cover .title{
+  padding-top: clamp(24px, 4vw, 60px);
+  display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter);
+  align-items: start;
+}
+.cover h1{
+  grid-column: 1 / span 9;
+  margin:0;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 500;
+  font-size: var(--step-5);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.cover h1 em{
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-style: normal;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+.cover h1 .amp{
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+.cover h1 .h1-coda{
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-size: .78em;
+}
+.cover .sub{
+  grid-column: 10 / span 3;
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+  font-size: var(--step-0);
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.cover .sub .year{
+  font-family: "Fraunces", serif;
+  font-size: var(--step-4);
+  font-variation-settings: "opsz" 144;
+  display:block; line-height: 1;
+  color: var(--ink);
+  margin-bottom: 8px;
+  letter-spacing: -.02em;
+}
+.cover .byline{
+  grid-column: 1 / -1;
+  margin-top: clamp(28px, 4vw, 56px);
+  display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter);
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+}
+.cover .byline .block{ grid-column: span 3; }
+.cover .byline h3{
+  margin: 0 0 6px;
+  font: 500 .72rem/1 "Inter Tight", sans-serif;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.cover .byline p{ margin:0; font-size: var(--step--1); line-height: 1.5; color: var(--ink-soft); }
+
+/* ============ THESIS BLOCK ============ */
+.thesis{
+  padding: clamp(56px, 8vw, 120px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.thesis .grid{
+  display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter);
+}
+.thesis blockquote{
+  grid-column: 2 / span 9;
+  margin: 0;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 500;
+  font-size: var(--step-3);
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.thesis blockquote::before{
+  content:"‟";
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-size: 1.2em; color: var(--accent);
+  display:block; line-height: .5; margin-bottom: -.25em;
+  margin-left: -.45em;
+}
+.thesis blockquote em{
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+.thesis .who{
+  grid-column: 2 / span 9;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-size: var(--step--1); color: var(--ink-mute);
+  font-family: "Inter Tight", sans-serif; letter-spacing: .08em;
+}
+
+/* ============ HERO NUMBERS ============ */
+.numbers{
+  padding: clamp(48px, 7vw, 110px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.numbers .head{
+  display:grid; grid-template-columns: repeat(12,1fr); gap: var(--gutter); margin-bottom: clamp(28px, 4vw, 56px);
+}
+.numbers .head .kicker{ grid-column: 1 / span 3; align-self: end; }
+.numbers .head h2{
+  grid-column: 4 / span 9;
+  margin:0;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-size: var(--step-3);
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.numbers .stats{
+  display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter);
+  align-items: start;
+}
+.numbers .stat{ grid-column: span 4; position: relative; }
+.numbers .stat .lead{
+  display:flex; align-items:baseline; gap: 6px;
+  font-family: "Fraunces", serif;
+  font-variation-settings: "opsz" 144;
+  font-weight: 320;
+  font-size: var(--step-7);
+  line-height: .9;
+  letter-spacing: -.05em;
+  color: var(--ink);
+}
+.numbers .stat:nth-child(2) .lead{ color: var(--accent-deep); }
+.numbers .stat .lead .unit{
+  font-size: .22em;
+  font-variation-settings: "opsz" 60;
+  font-style: italic;
+  color: var(--ink-mute);
+  align-self: center;
+  margin-left: 4px;
+}
+.numbers .stat .label{
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--step-0);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 32ch;
+}
+.numbers .stat .tag{
+  position:absolute; top: 0; right: 0;
+  font: 500 .7rem/1 "Inter Tight", sans-serif;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.numbers .caption{
+  grid-column: 1 / -1;
+  margin-top: clamp(32px, 4vw, 64px);
+  padding-top: 16px;
+  border-top: 1px dashed var(--rule);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  font-size: var(--step--1); color: var(--ink-mute);
+}
+.numbers .caption em{ font-style: italic; color: var(--ink-soft); }
+
+/* ============ SECTION HEADING ============ */
+.section-head{
+  display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter);
+  padding-top: clamp(56px, 8vw, 120px);
+  padding-bottom: clamp(32px, 5vw, 64px);
+  align-items: end;
+}
+.section-head .num{
+  grid-column: 1 / span 2;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+  font-size: var(--step-4);
+  line-height: .9;
+  color: var(--accent);
+  letter-spacing: -.02em;
+}
+.section-head .ttl{ grid-column: 3 / span 7; }
+.section-head .ttl .k{ display:block; margin-bottom: 8px; }
+.section-head .ttl h2{
+  margin:0;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 500;
+  font-size: var(--step-3);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.section-head .ttl h2 em{ font-style: normal; font-weight: 600; color: var(--accent-deep); }
+.section-head .meta-right{ grid-column: 10 / span 3; text-align:right; align-self: end; }
+
+/* ============ HYPE CYCLE / SOURCE PLATE ============ */
+.cycle{
+  padding-bottom: clamp(56px, 8vw, 110px);
+  border-bottom: 1px solid var(--rule);
+}
+/* ===== Source figure (Gartner original) ===== */
+.source-figure{
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+}
+.source-figure .cap{
+  grid-column: 1 / span 3;
+  align-self: start;
+  position: sticky; top: 32px;
+}
+.source-figure .cap .k{
+  font: 500 .72rem/1 "Inter Tight", sans-serif;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent-deep);
+  display: block; margin-bottom: 12px;
+}
+.source-figure .cap h3{
+  margin: 0 0 10px;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 600;
+  font-size: var(--step-2);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.source-figure .cap h3 em{
+  font-style: normal;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+.source-figure .cap p{
+  margin: 10px 0 0;
+  font-size: .86rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.source-figure .cap .attribution{
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+  font: 500 .68rem/1.4 "Inter Tight", sans-serif;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.source-figure .plate{
+  grid-column: 4 / span 9;
+  position: relative;
+}
+.source-figure .plate img{
+  display: block;
+  width: 100%; height: auto;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 12px 12px 0 var(--accent-wash);
+  filter: contrast(1.02) saturate(.92);
+}
+.source-figure .plate figcaption{
+  margin-top: 14px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  font: 400 .78rem/1.4 "Inter Tight", sans-serif;
+  letter-spacing: .08em;
+  color: var(--ink-mute);
+}
+.source-figure .plate figcaption em{
+  font-family: "Fraunces", serif; font-style: italic;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+  color: var(--ink-soft);
+}
+@media (max-width: 720px){
+  .source-figure{ grid-template-columns: 1fr; }
+  .source-figure .cap, .source-figure .plate{ grid-column: 1 / -1; position: static; }
+  .source-figure .plate img{ box-shadow: 6px 6px 0 var(--accent-wash); }
+}
+/* ============ DOMAINS EDITORIAL ============ */
+.domains{
+  padding-bottom: clamp(56px, 8vw, 110px);
+  border-bottom: 1px solid var(--rule);
+}
+.domain{
+  display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter);
+  padding: clamp(40px, 6vw, 80px) 0;
+  border-top: 1px solid var(--rule);
+}
+.domain:first-of-type{ border-top: none; }
+.domain .lead{
+  grid-column: 1 / span 5;
+  position: sticky; top: 20px; align-self: start;
+}
+.domain .lead .n{
+  font-family:"Fraunces",serif; font-style: italic;
+  font-variation-settings:"opsz" 144,"WONK" 1;
+  font-size: var(--step-2); color: var(--accent);
+  letter-spacing: -.02em;
+}
+.domain .lead h3{
+  margin: 8px 0 16px;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 500;
+  font-size: var(--step-3);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.domain .lead h3 .en{
+  display:block;
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+  font-weight: 400;
+  color: var(--ink-mute); font-size: .52em; margin-top: 6px; letter-spacing: 0;
+}
+.domain .lead .pills{ display:flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.domain .lead .pill{
+  font: 500 .68rem/1 "Inter Tight", sans-serif;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 6px 8px; border: 1px solid var(--rule); color: var(--ink-soft);
+  background: var(--paper);
+}
+.domain .body{ grid-column: 7 / span 6; font-size: var(--step-1); line-height: 1.7; color: var(--ink-soft); }
+.domain .body p{ margin: 0 0 1.1em; }
+.domain .body p:first-child::first-letter{
+  font-family:"Fraunces", serif;
+  font-variation-settings:"opsz" 144;
+  font-weight: 380;
+  float: left; font-size: 4em; line-height: .85;
+  padding: 8px 10px 0 0; color: var(--accent-deep);
+}
+
+/* ============ PRIORITY MATRIX ============ */
+.matrix{
+  padding: clamp(56px, 8vw, 110px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.matrix .table-wrap{ overflow-x: auto; }
+.matrix table{
+  width:100%; border-collapse: collapse;
+  font-size: var(--step-0);
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+}
+.matrix th, .matrix td{
+  text-align: left; vertical-align: top;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+}
+.matrix thead th{
+  background: var(--ink); color: var(--paper);
+  font: 500 .72rem/1 "Inter Tight", sans-serif;
+  letter-spacing: .2em; text-transform: uppercase;
+  border-color: var(--ink);
+}
+.matrix thead th:first-child{ background: var(--accent); color: var(--paper); }
+.matrix tbody th{
+  width: 18%;
+  background: var(--paper);
+  font: 600 .82rem/1.2 "Inter Tight", sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+}
+.matrix tbody td ul{ margin: 0; padding: 0; list-style: none; }
+.matrix tbody td li{
+  display: inline-block;
+  padding: 3px 9px; margin: 0 4px 5px 0;
+  border: 1px solid var(--rule); background: var(--paper);
+  font-size: .82rem; line-height: 1.3;
+}
+.matrix tbody td li em{
+  font-style: normal; color: var(--ink-mute); font-size: .75rem; margin-left: 4px;
+  font-family: "Inter Tight", sans-serif; letter-spacing: .06em;
+}
+.matrix tbody tr:nth-child(1) th{ background: oklch(90% 0.08 40); }
+.matrix tbody tr:nth-child(2) th{ background: oklch(92% 0.06 60); }
+.matrix tbody tr:nth-child(3) th{ background: oklch(92% 0.04 80); }
+.matrix tbody tr:nth-child(4) th{ background: oklch(93% 0.02 100); }
+
+/* ============ INNOVATION LEDGER ============ */
+.ledger{
+  padding: clamp(56px, 8vw, 110px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger .controls{
+  display:flex; flex-wrap:wrap; gap: 10px; align-items:center;
+  margin: 8px 0 28px;
+  padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.ledger .controls .label{
+  font: 500 .72rem/1 "Inter Tight", sans-serif;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute);
+  margin-right: 6px;
+}
+.ledger .chip{
+  font: 500 .82rem/1 "Inter Tight", "Noto Serif TC", sans-serif;
+  padding: 12px 14px; min-height: 44px;
+  border: 1px solid var(--ink); background: transparent;
+  color: var(--ink); cursor: pointer; letter-spacing: .04em;
+  transition: background .15s ease, color .15s ease;
+}
+.ledger .chip[aria-pressed="true"]{ background: var(--ink); color: var(--paper); }
+.ledger .chip:hover{ background: var(--accent-wash); }
+.ledger .chip[aria-pressed="true"]:hover{ background: var(--ink); }
+.ledger .search{
+  flex: 1 1 220px;
+  border: 1px solid var(--ink); background: var(--paper);
+  padding: 12px 14px; min-height: 44px;
+  font: 400 .9rem "Inter Tight", "Noto Serif TC", sans-serif;
+  color: var(--ink);
+}
+.ledger .search:focus-visible{ outline: none; box-shadow: 3px 3px 0 var(--accent); }
+
+.ledger ul.items{
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 0;
+  border-top: 1px solid var(--ink);
+}
+.ledger .item{
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 56px 1.2fr 1fr 1.2fr 140px 100px;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background .2s ease;
+}
+.ledger .item:hover{ background: var(--accent-wash); }
+.ledger .item.hidden{ display: none; }
+.ledger .item .idx{
+  font-family: "Fraunces", serif; font-style: italic;
+  font-variation-settings:"opsz" 144, "WONK" 1;
+  font-size: 1.3rem; color: var(--accent-deep); letter-spacing: -.02em;
+}
+.ledger .item .name{
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 500;
+  font-size: var(--step-1);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+.ledger .item .name .en{
+  display: block; margin-top: 4px;
+  font-family: "Fraunces", serif; font-style: italic;
+  font-weight: 400;
+  font-size: .82rem; color: var(--ink-mute); letter-spacing: 0;
+}
+.ledger .item .domain-tag{ font-size: .8rem; color: var(--ink-soft); }
+.ledger .item .summary{ font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
+.ledger .item .stage{
+  font: 500 .68rem/1.2 "Inter Tight", sans-serif;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 4px 8px; border: 1px solid var(--ink);
+  display: inline-block; white-space: nowrap;
+}
+.ledger .item .stage.s1{ background: oklch(94% 0.09 80); }
+.ledger .item .stage.s2{ background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.ledger .item .stage.s3{ background: oklch(85% 0.04 260); }
+.ledger .item .stage.s4{ background: oklch(90% 0.05 180); }
+.ledger .item .stage.s5{ background: oklch(92% 0.02 100); }
+.ledger .item .years{
+  text-align: right;
+  font-family: "Fraunces", serif;
+  font-variation-settings: "opsz" 144;
+  font-size: 1rem; color: var(--ink); white-space: nowrap;
+}
+.ledger .item .years em{ font-style: italic; color: var(--accent-deep); }
+
+.ledger .head-row{
+  display: grid;
+  grid-template-columns: 56px 1.2fr 1fr 1.2fr 140px 100px;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ink);
+  font: 500 .7rem "Inter Tight", sans-serif;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.ledger .count{
+  font-family: "Fraunces", serif; font-style: italic;
+  font-size: .9rem; color: var(--ink-mute);
+  margin-left: auto;
+  min-width: 10ch; text-align: right;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+}
+
+/* ============ RECOMMENDATIONS ============ */
+.recs{
+  padding: clamp(56px, 8vw, 110px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+.recs ol{
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter) var(--gutter);
+  counter-reset: rec;
+}
+.recs li{
+  grid-column: span 6;
+  counter-increment: rec;
+  padding: 28px 0 28px 0;
+  border-top: 1px solid var(--rule);
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 22px;
+}
+.recs li::before{
+  content: counter(rec, decimal-leading-zero);
+  font-family: "Fraunces", serif; font-style: italic;
+  font-variation-settings: "opsz" 144, "WONK" 1;
+  font-size: var(--step-4);
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -.02em;
+}
+.recs li h4{
+  margin: 0 0 10px;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 600;
+  font-size: var(--step-2);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.recs li p{
+  margin: 0; color: var(--ink-soft); font-size: var(--step-0); line-height: 1.6;
+}
+
+/* ============ BOTTOM LINE ============ */
+.finale{
+  padding: clamp(72px, 10vw, 140px) 0 clamp(48px, 8vw, 96px);
+  background:
+    linear-gradient(oklch(25% 0.025 262 / 0), oklch(25% 0.025 262 / 0)),
+    var(--ink);
+  color: var(--paper);
+}
+.finale .wrap{ display:grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); }
+.finale .kicker{ color: var(--accent-light); }
+.finale .kicker, .finale .k{ grid-column: 1 / span 3; }
+.finale blockquote{
+  grid-column: 4 / span 9;
+  margin: 0;
+  font-family: "Noto Serif TC", "Fraunces", serif;
+  font-weight: 500;
+  font-size: var(--step-3);
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--paper);
+}
+.finale blockquote em{
+  font-style: normal;
+  font-weight: 600;
+  color: oklch(85% 0.12 60);
+}
+.finale .foot{
+  grid-column: 4 / span 9;
+  margin-top: 36px; padding-top: 18px;
+  border-top: 1px solid oklch(80% 0.02 262 / .25);
+  display: flex; justify-content: space-between; flex-wrap:wrap; gap: 20px;
+  color: oklch(78% 0.015 262);
+  font: 400 .85rem/1.5 "Inter Tight", sans-serif;
+  letter-spacing: .08em;
+}
+
+/* ============ FOOTER ============ */
+footer.colophon{
+  padding: 36px var(--gutter) 60px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  display:grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center;
+}
+footer.colophon .left{ font-size: .78rem; color: var(--ink-mute); }
+footer.colophon .mid{ font-family:"Fraunces", serif; font-style: italic; font-size:.9rem; color: var(--ink-soft); font-variation-settings:"opsz" 144,"WONK" 1; }
+footer.colophon .right{ text-align:right; font-size:.78rem; color: var(--ink-mute); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 960px){
+  .cover .title{ grid-template-columns: 1fr; }
+  .cover h1, .cover .sub{ grid-column: 1 / -1; }
+  .cover .sub{ border-left: none; border-top: 1px solid var(--rule); padding: 18px 0 0; }
+  .cover .byline .block{ grid-column: span 6; }
+  .section-head .num{ grid-column: 1 / -1; }
+  .section-head .ttl{ grid-column: 1 / -1; }
+  .section-head .meta-right{ grid-column: 1 / -1; text-align:left; }
+  .domain{ grid-template-columns: 1fr; }
+  .domain .lead, .domain .body{ grid-column: 1 / -1; position: static; }
+  .numbers .stat{ grid-column: 1 / -1; }
+  .thesis blockquote, .thesis .who{ grid-column: 1 / -1; }
+  .recs li{ grid-column: 1 / -1; }
+  .ledger .head-row{ display: none; }
+  .ledger .item{
+    grid-template-columns: 42px 1fr auto;
+    gap: 8px 12px;
+    align-items: baseline;
+    padding: 14px 0;
+  }
+  .ledger .item .idx{ grid-row: 1 / span 3; grid-column: 1; font-size: 1.1rem; }
+  .ledger .item .name{ grid-column: 2 / span 2; grid-row: 1; }
+  .ledger .item .domain-tag{ grid-column: 2; grid-row: 2; font-size: .75rem; letter-spacing: .04em; }
+  .ledger .item .summary{ grid-column: 2 / span 2; grid-row: 3; font-size: .82rem; }
+  .ledger .item .stage-cell{ grid-column: 3; grid-row: 2; }
+  .ledger .item .stage{ font-size: .62rem; padding: 3px 6px; }
+  .ledger .item .years{ display: none; }
+  .finale blockquote, .finale .foot, .finale .kicker{ grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; }
+  .reveal{ opacity: 1 !important; transform: none !important; }
+}
+
+/* subtle reveal */
+.reveal{ opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.visible{ opacity: 1; transform: none; }
+
+/* footnote marks */
+.fn{
+  display:inline-block; width: 14px; height: 14px; line-height:14px; text-align:center;
+  font: 600 9px/1 "Inter Tight", sans-serif; color: var(--paper); background: var(--accent);
+  border-radius: 50%; vertical-align: super; margin: 0 2px;
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">跳到主要內容</a>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="left">
+    <span class="meta">Volume&nbsp;01 · Research&nbsp;Dossier</span>
+  </div>
+  <div class="seal">Agentic <em>AI</em> · Hype Cycle</div>
+  <div class="right">
+    <span class="meta">MMXXVI · G00842058</span>
+    <span class="dot" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="main-content">
+
+<!-- ============ COVER ============ -->
+<section class="cover" aria-labelledby="cover-title">
+  <div class="wrap">
+    <div class="supra">
+      <div class="vol meta">Vol. 01 · No. 01</div>
+      <div class="issue meta">代理式智慧 · 炒作週期報告</div>
+      <div class="date meta">April II · MMXXVI</div>
+    </div>
+    <div class="title">
+      <h1 id="cover-title">
+        代理式 <em>人工智慧</em><br>
+        <span class="amp">的</span>炒作週期<br>
+        <span class="h1-coda">與企業導覽。</span>
+      </h1>
+      <aside class="sub">
+        <span class="year">2026</span>
+        <p>Gartner 研究文件 G00842058 的台灣編輯版，為資訊長與人工智慧領導者梳理代理式 AI 的真相、噪音與時機。</p>
+      </aside>
+    </div>
+    <div class="byline">
+      <div class="block">
+        <h3>Published</h3>
+        <p>2 April 2026 · 120 min read<br/>Gartner, Inc.</p>
+      </div>
+      <div class="block">
+        <h3>Authors</h3>
+        <p>Rajesh Kandaswamy · Leinar Ramos · Gary Olliffe · Tom Coshow · Pieter den Hamer · Erick Brethenoux</p>
+      </div>
+      <div class="block">
+        <h3>Initiatives</h3>
+        <p>技術與市場 · 治理代理式人工智慧以擴大業務自主性</p>
+      </div>
+      <div class="block">
+        <h3>Edition</h3>
+        <p>繁體中文編輯版 · Traditional Chinese<br/>Editorial for Taiwan CIOs &amp; AI Leaders</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THESIS ============ -->
+<section class="thesis">
+  <div class="wrap grid reveal">
+    <blockquote>
+      代理式人工智慧承諾在多個領域提供強大的自動化能力，帶動極高的興趣與可觀的投資；然而，<em>代理式 AI 的進展被炒作所超越</em>——辨識真實、浮現中、與純屬雜訊的能力，成為 2026 年 CIO 的首要課題。
+    </blockquote>
+    <div class="who">
+      <span>— Thesis · 核心訊息</span>
+      <span>§&nbsp;I</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERO NUMBERS ============ -->
+<section class="numbers" id="market">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">§ II · State of the Market</span>
+      <h2>在所有新興技術中，<br/>AI 代理人的採用曲線最陡。<sup class="fn">1</sup></h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat">
+        <span class="tag">Deployed</span>
+        <div class="lead">17<span class="unit">％</span></div>
+        <div class="label">已部署 AI 代理人的組織比例。多數部署仍停留在漸進式自動化，而非為代理式 AI 重新設計流程。</div>
+      </div>
+      <div class="stat">
+        <span class="tag">Next 12 mo.</span>
+        <div class="lead">42<span class="unit">％</span></div>
+        <div class="label">預期於未來 12 個月內部署的組織比例——全技術類別中最高。</div>
+      </div>
+      <div class="stat">
+        <span class="tag">12–24 mo.</span>
+        <div class="lead">22<span class="unit">％</span></div>
+        <div class="label">預期於再之後一年內部署。兩者合計約 <em>64%</em> 組織將於 24 個月內導入。</div>
+      </div>
+      <div class="caption">
+        <span><em>Source:</em>&nbsp;Gartner 2026 CIO and Technology Executive Survey · n = 全球受訪資訊長與技術主管</span>
+        <span>FIG.&nbsp;I · 採用節奏</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HYPE CYCLE CURVE ============ -->
+<section class="cycle" id="cycle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ III</div>
+      <div class="ttl">
+        <span class="kicker k">Hype Cycle, 2026</span>
+        <h2>二十六項創新在<em>期望與現實</em>之間的位置。</h2>
+      </div>
+      <div class="meta-right meta">Source Plate · Gartner 原圖</div>
+    </div>
+
+    <figure class="source-figure reveal" aria-labelledby="source-fig-title">
+      <div class="cap">
+        <span class="k">Plate · 原圖</span>
+        <h3 id="source-fig-title">Gartner <em>炒作週期原圖</em></h3>
+        <p>Gartner 於《Hype Cycle for Agentic AI》文件內公布之原始炒作週期圖，標示二十六項創新在各階段的位置與預計到達主流採用的時程。</p>
+        <div class="attribution">Fig. II · Source Plate · G00842058</div>
+      </div>
+      <div class="plate">
+        <img src="Hype_cycle_agentic_AI.png"
+             alt="Gartner 代理式人工智慧炒作週期原圖：曲線上標示 Guardian Agent、Agent Experience、Computer Use、Agent Development Life Cycle、Agent Orchestration、Agentic Browser、FinOps、Agentic Commerce、Continual Learning、Agents in Software Engineering、Agent Marketplace、AI Agent Communication Protocols、Agent Management Platform、Embodied AI、Human-Agent Collaboration Workspace、Context Graphs、Domain-Specific AI Agents、World Models、AI Agent Development Platform、Polyfunctional Robots、Agentic AI Security、Enterprise AI Assistants、No-Code Agent Builders、Machine Customers、Agentic Analytics、Multiagent Systems、Agentic AI Governance、AI Coding Agents、Agentic AI、Model Context Protocol 等項目，絕大多數集中於 Innovation Trigger 至 Peak of Inflated Expectations 之間；截至 2026 年 4 月。"
+             loading="lazy"
+             decoding="async"
+             width="1200" height="800" />
+        <figcaption>
+          <span>Hype Cycle for Agentic AI · <em>Gartner, April 2026</em></span>
+          <span>© Gartner, Inc.</span>
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ DOMAINS ============ -->
+<section class="domains" id="domains">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ IV</div>
+      <div class="ttl">
+        <span class="kicker k">Five Innovation Domains</span>
+        <h2>塑形代理式 AI 的<br/><em>五大創新領域</em>。</h2>
+      </div>
+      <div class="meta-right meta">Development · Integration · Interaction · Management · Use&nbsp;Cases</div>
+    </div>
+
+    <article class="domain reveal">
+      <div class="lead">
+        <div class="n">i.</div>
+        <h3>代理人開發<span class="en">Agent Development</span></h3>
+        <div class="pills">
+          <span class="pill">ADLC</span><span class="pill">Computer Use</span><span class="pill">Context Graphs</span><span class="pill">World Models</span><span class="pill">No-Code Builders</span><span class="pill">Agent Marketplace</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>代理人開發與傳統應用程式開發有根本上的差異。建立代理人需要一種從一開始就考量自主性、學習與適應性的思維。代理人開發生命週期 (Agent Development Life Cycle, ADLC) 為一個必須允許適應性的流程引入結構與可重複性。</p>
+        <p>AI 代理人開發平台 (AI Agent Development Platform) 正在演進，以支援代理人與多代理人系統 (Multiagent Systems) 的組裝、測試與擴展；而電腦使用 (Computer Use) 能力讓代理人可與人類使用者介面互動，繞過對 API 的依賴。情境圖 (Context Graphs) 以動態圖譜連結資料、行動與目標；世界模型 (World Models) 讓代理人能模擬並預測未來。</p>
+        <p>整體而言，這些創新正將焦點<em class="em-accent">從程式碼轉向能力，從確定性邏輯轉向適應性行為</em>。</p>
+      </div>
+    </article>
+
+    <article class="domain reveal">
+      <div class="lead">
+        <div class="n">ii.</div>
+        <h3>整合與部署<span class="en">Agent Integration &amp; Deployment</span></h3>
+        <div class="pills">
+          <span class="pill">Communication Protocols</span><span class="pill">MCP</span><span class="pill">Multiagent Systems</span><span class="pill">Orchestration</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>整合與部署是代理人價值得以實現並擴展的地方。代理人鮮少單獨運作；它們的影響力取決於能多好地連接、協作並以既有數位投資為基礎。</p>
+        <p>AI 代理人通訊協定 (AI Agent Communication Protocols)，例如模型情境協定 (Model Context Protocol, MCP)，正在為整合設立新標準，讓代理人能無縫交換情境與能力。多代理人系統與代理人編排 (Agent Orchestration) 則處理協調分散式、半自主參與者的複雜性——每位參與者都有各自的目標、限制與方法。</p>
+        <p>整合不再只關乎 API，而是<em class="em-accent">確保代理人能共同運作、適應，並在動態環境中推動成果</em>。</p>
+      </div>
+    </article>
+
+    <article class="domain reveal">
+      <div class="lead">
+        <div class="n">iii.</div>
+        <h3>代理人與人類互動<span class="en">Agent Human Interaction</span></h3>
+        <div class="pills">
+          <span class="pill">Agent Experience</span><span class="pill">Human-Agent Workspace</span><span class="pill">Agentic Browser</span><span class="pill">Machine Customers</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>我們與代理人互動的方式正從根本上改變數位體驗。代理人不只是工具，它們更是協作者——能詮釋意圖、協商結果，並代表使用者採取行動。</p>
+        <p>代理人體驗 (Agent Experience) 正成為一門新興學科，聚焦於設計代理人可以導覽與行動的環境與工作流程，並超越純為人類打造的使用者介面。人類—代理人協作工作空間 (Human-Agent Collaboration Workspace) 讓結構化委派、監督與問責成為可能。</p>
+        <p>代理式瀏覽器 (Agentic Browser) 可重塑資訊存取方式；機器客戶 (Machine Customers) 代表一類全新的經濟行動者——<em class="em-accent">能自主交易、採購與決策的代理人</em>。</p>
+      </div>
+    </article>
+
+    <article class="domain reveal">
+      <div class="lead">
+        <div class="n">iv.</div>
+        <h3>代理人管理<span class="en">Agent Management</span></h3>
+        <div class="pills">
+          <span class="pill">Management Platform</span><span class="pill">Governance</span><span class="pill">Security</span><span class="pill">Guardian Agent</span><span class="pill">Agentic Analytics</span><span class="pill">Continual Learning</span><span class="pill">FinOps</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>部署代理人並不夠——它們必須被監控、治理與最佳化，以確保可靠、安全且具成本效益的效能。</p>
+        <p>代理人管理平台 (Agent Management Platform) 提供統一介面來保護、監控與治理代理人。代理式 AI 治理 (Agentic AI Governance) 與代理式 AI 安全 (Agentic AI Security) 至關重要；守護代理人 (Guardian Agent) 作為代理式監督者興起，確保行動與政策、意圖及組織價值一致。</p>
+        <p>代理式分析 (Agentic Analytics) 支援運作調整；持續學習 (Continual Learning) 確保代理人在環境變動時仍有效；而代理式 AI 的財務營運 (FinOps for Agentic AI) 則為<em class="em-accent">代理人運作的不可預測成本帶來財務紀律</em>。</p>
+      </div>
+    </article>
+
+    <article class="domain reveal">
+      <div class="lead">
+        <div class="n">v.</div>
+        <h3>代理人使用情境<span class="en">Agent Use Cases</span></h3>
+        <div class="pills">
+          <span class="pill">Enterprise AI Assistants</span><span class="pill">AI Coding Agents</span><span class="pill">Agentic Commerce</span><span class="pill">Embodied AI</span><span class="pill">Polyfunctional Robots</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>使用情境決定代理式 AI 能否從試點走向規模化價值。企業 AI 助理 (Enterprise AI Assistants) 仍是主流切入點；AI 編碼代理人 (AI Coding Agents) 與軟體工程代理人已展現可衡量的生產力提升。</p>
+        <p>代理式商務 (Agentic Commerce)、具身 AI (Embodied AI)、多功能機器人 (Polyfunctional Robots) 則代表跨越數位/實體邊界的下一波前沿——每一項都要求企業重新思考身分、契約與通路設計。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ PRIORITY MATRIX ============ -->
+<section class="matrix" id="priority">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ V</div>
+      <div class="ttl">
+        <span class="kicker k">The Priority Matrix</span>
+        <h2>按<em>影響</em>與<em>到達主流採用時程</em>排序的優先順序矩陣。</h2>
+      </div>
+      <div class="meta-right meta">Benefit × Years to Mainstream</div>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>效益 Benefit</th>
+            <th>2 年以內</th>
+            <th>2 – 5 年</th>
+            <th>5 – 10 年</th>
+            <th>10+ 年</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>變革性 Transformational</th>
+            <td><ul>
+              <li>AI Coding Agents <em>2y</em></li>
+            </ul></td>
+            <td><ul>
+              <li>Agentic AI <em>3y</em></li>
+              <li>Multiagent Systems <em>4y</em></li>
+              <li>Model Context Protocol <em>3y</em></li>
+              <li>Domain-Specific AI Agents <em>4y</em></li>
+            </ul></td>
+            <td><ul>
+              <li>World Models <em>6y</em></li>
+              <li>Agentic Commerce <em>6y</em></li>
+              <li>Machine Customers <em>7y</em></li>
+              <li>Polyfunctional Robots <em>8y</em></li>
+            </ul></td>
+            <td><ul>
+              <li>Embodied AI <em>10y+</em></li>
+            </ul></td>
+          </tr>
+          <tr>
+            <th>高 High</th>
+            <td><ul>
+              <li>Enterprise AI Assistants <em>2y</em></li>
+            </ul></td>
+            <td><ul>
+              <li>Agent Orchestration <em>3y</em></li>
+              <li>Agent Management Platform <em>3y</em></li>
+              <li>Agentic Analytics <em>4y</em></li>
+              <li>AI Agent Development Platform <em>3y</em></li>
+              <li>No-Code Agent Builders <em>3y</em></li>
+              <li>Agentic AI Security <em>4y</em></li>
+              <li>Agentic AI Governance <em>4y</em></li>
+              <li>Guardian Agent <em>5y</em></li>
+            </ul></td>
+            <td><ul>
+              <li>Human-Agent Collaboration Workspace <em>6y</em></li>
+              <li>FinOps for Agentic AI <em>5y</em></li>
+              <li>Agentic Browser <em>6y</em></li>
+              <li>Context Graphs <em>6y</em></li>
+              <li>Computer Use for AI Agents <em>5y</em></li>
+            </ul></td>
+            <td><ul>
+              <li>—</li>
+            </ul></td>
+          </tr>
+          <tr>
+            <th>中 Moderate</th>
+            <td><ul><li>—</li></ul></td>
+            <td><ul>
+              <li>Agent Experience <em>4y</em></li>
+              <li>Continual Learning <em>5y</em></li>
+              <li>Agent Marketplace <em>4y</em></li>
+            </ul></td>
+            <td><ul>
+              <li>AI Agent Communication Protocols <em>5y</em></li>
+            </ul></td>
+            <td><ul><li>—</li></ul></td>
+          </tr>
+          <tr>
+            <th>低 Low</th>
+            <td><ul><li>—</li></ul></td>
+            <td><ul><li>—</li></ul></td>
+            <td><ul><li>—</li></ul></td>
+            <td><ul><li>—</li></ul></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEDGER ============ -->
+<section class="ledger" id="ledger">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ VI</div>
+      <div class="ttl">
+        <span class="kicker k">Innovation Ledger</span>
+        <h2>二十六項創新<em>登記簿</em>。<br/>依領域與階段檢視。</h2>
+      </div>
+      <div class="meta-right meta">Filterable Index</div>
+    </div>
+
+    <div class="controls reveal">
+      <div role="group" aria-label="依領域篩選" style="display:contents;">
+        <span class="label" id="domain-group-label">Domain</span>
+        <button class="chip" data-filter="domain" data-value="all"  aria-pressed="true"  aria-describedby="domain-group-label">全部</button>
+        <button class="chip" data-filter="domain" data-value="dev"  aria-pressed="false" aria-describedby="domain-group-label">Development</button>
+        <button class="chip" data-filter="domain" data-value="int"  aria-pressed="false" aria-describedby="domain-group-label">Integration</button>
+        <button class="chip" data-filter="domain" data-value="hum"  aria-pressed="false" aria-describedby="domain-group-label">Interaction</button>
+        <button class="chip" data-filter="domain" data-value="mgmt" aria-pressed="false" aria-describedby="domain-group-label">Management</button>
+        <button class="chip" data-filter="domain" data-value="use"  aria-pressed="false" aria-describedby="domain-group-label">Use Cases</button>
+      </div>
+      <label class="sr-only" for="search">搜尋創新項目</label>
+      <input class="search" id="search" type="search" placeholder="搜尋 Search…" aria-label="搜尋創新項目" />
+      <span class="count" id="count" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="head-row">
+      <div class="h-1">№</div>
+      <div class="h-2">Innovation</div>
+      <div class="h-3">Domain</div>
+      <div class="h-4">Focus</div>
+      <div class="h-5">Stage</div>
+      <div class="h-6" style="text-align:right;">Years</div>
+    </div>
+
+    <ul class="items" id="items">
+      <!-- injected by JS -->
+    </ul>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATIONS ============ -->
+<section class="recs" id="recs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">§ VII</div>
+      <div class="ttl">
+        <span class="kicker k">Recommendations</span>
+        <h2>對 CIO 與 AI 領導者的<br/><em>八項行動建議</em>。</h2>
+      </div>
+      <div class="meta-right meta">For Taiwan Enterprises · 2026</div>
+    </div>
+    <ol class="reveal">
+      <li><div>
+        <h4>以半自主為預設前提</h4>
+        <p>短期內所有企業級代理人部署都應保留人為監督 (Human Oversight) 與覆核機制。完全自主 (Fully Autonomous) 尚未準備好應用於大多數企業情境。</p>
+      </div></li>
+      <li><div>
+        <h4>把治理與安全擺在第一天</h4>
+        <p>將代理式 AI 治理 (Agentic AI Governance)、守護代理人 (Guardian Agent)、代理式 AI 安全 (Agentic AI Security) 納入架構藍圖的起點，而非事後補強。</p>
+      </div></li>
+      <li><div>
+        <h4>建立代理人開發生命週期</h4>
+        <p>導入 ADLC 流程——結構化但保有適應性的開發、評估、測試、上線與持續學習循環。</p>
+      </div></li>
+      <li><div>
+        <h4>從高價值、低風險切入</h4>
+        <p>優先選擇軟體工程、IT 營運、內部知識助理等使用情境累積治理與技術經驗，再向外擴散。</p>
+      </div></li>
+      <li><div>
+        <h4>採用開放協定</h4>
+        <p>積極評估 Model Context Protocol 等標準，降低整合成本、避免供應商鎖定 (Vendor Lock-in)。</p>
+      </div></li>
+      <li><div>
+        <h4>把成本當作第一級指標</h4>
+        <p>導入 FinOps for Agentic AI，追蹤每項代理人任務的單位經濟效益 (Unit Economics)，代理人運行成本的不可預測性遠高於傳統軟體。</p>
+      </div></li>
+      <li><div>
+        <h4>警覺代理洗白</h4>
+        <p>以實測、概念驗證 (PoC) 與評估指標檢驗廠商宣稱，避免將舊有自動化工具誤認為真正的代理能力。</p>
+      </div></li>
+      <li><div>
+        <h4>為機器客戶預做準備</h4>
+        <p>審視品牌、通路、身分驗證與契約框架，是否能服務「非人類客戶」——代理式商務 (Agentic Commerce) 的商業衝擊將超越現有行銷與 CX 假設。</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section class="finale" id="bottomline">
+  <div class="wrap reveal">
+    <span class="kicker">§ VIII · Bottom Line</span>
+    <blockquote>
+      當前最務實的機會在於<em>半自主、高監督、明確邊界</em>的應用情境；最大的戰略風險則是在缺乏治理與 FinOps 紀律下盲目擴張。成功的組織將在兩條軸線上並行推進——<em>選擇性採用</em>真正成熟的代理能力創造短期 ROI，<em>前置建置</em>治理、安全、整合與財務控管的基礎。
+    </blockquote>
+    <div class="foot">
+      <span>繁體中文編輯版 · Traditional Chinese Edition</span>
+      <span>Source · Gartner G00842058 · 2 April 2026</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="left">© 2026 · 編輯視覺版 by Claude · 內容版權歸 Gartner, Inc.</div>
+  <div class="mid">— fin. —</div>
+  <div class="right">Set in Fraunces &amp; Noto Serif TC · OKLCH palette · Handbuilt SVG</div>
+</footer>
+
+<script>
+/* =========================================================
+   DATA: 26 innovations with positions on the Hype Cycle curve
+   px (0..1) maps to a point along the curve sampled below.
+   Domains: dev | int | hum | mgmt | use
+   Stage:   1 trigger · 2 peak · 3 trough · 4 slope · 5 plateau
+   ========================================================= */
+const INNOV = [
+  {zh:"代理式人工智慧",             en:"Agentic AI",                         domain:"use",  stage:2, years:"3y",  t:.40, focus:"總括性典範；高炒作", sum:"自主或半自主軟體實體，感知、決策、行動以達成目標。"},
+  {zh:"多代理人系統",               en:"Multiagent Systems",                 domain:"int",  stage:2, years:"4y",  t:.38, focus:"多代理人協作", sum:"多個代理人分工、協調、協商以完成複雜任務。"},
+  {zh:"AI 代理人開發平台",           en:"AI Agent Development Platform",      domain:"dev",  stage:2, years:"3y",  t:.36, focus:"組裝／測試／擴展", sum:"代理人與多代理人系統的全生命週期開發環境。"},
+  {zh:"代理人編排",                 en:"Agent Orchestration",                domain:"int",  stage:2, years:"3y",  t:.42, focus:"分散式協調", sum:"調度多代理人的目標、流程與資源。"},
+  {zh:"代理人管理平台",             en:"Agent Management Platform",          domain:"mgmt", stage:2, years:"3y",  t:.44, focus:"監控／治理／最佳化", sum:"保護、監控、治理代理人的統一控制介面。"},
+  {zh:"領域特定 AI 代理人",          en:"Domain-Specific AI Agents",          domain:"use",  stage:2, years:"4y",  t:.33, focus:"垂直產業／功能", sum:"為特定產業或功能量身打造的代理人。"},
+  {zh:"代理式人工智慧治理",          en:"Agentic AI Governance",              domain:"mgmt", stage:2, years:"4y",  t:.31, focus:"政策／稽核", sum:"政策、風險、合規與問責的執行階段治理。"},
+  {zh:"代理式人工智慧安全",          en:"Agentic AI Security",                domain:"mgmt", stage:2, years:"4y",  t:.34, focus:"執行階段防護", sum:"代理人環境的身分、權限與威脅防禦。"},
+  {zh:"人類—代理人協作工作空間",       en:"Human-Agent Collaboration Workspace",domain:"hum",  stage:2, years:"6y",  t:.30, focus:"委派／監督／問責", sum:"讓結構化委派與持續監督可能的數位環境。"},
+  {zh:"代理式分析",                 en:"Agentic Analytics",                  domain:"mgmt", stage:2, years:"4y",  t:.46, focus:"行為可見性", sum:"代理人行為、決策與成果的可觀察性。"},
+  {zh:"AI 代理人通訊協定",           en:"AI Agent Communication Protocols",   domain:"int",  stage:1, years:"5y",  t:.18, focus:"跨代理人整合", sum:"代理人之間交換情境與能力的標準。"},
+  {zh:"模型情境協定",               en:"Model Context Protocol (MCP)",       domain:"int",  stage:2, years:"3y",  t:.29, focus:"工具／資源存取", sum:"已開始採用的代理人—工具情境協定。"},
+  {zh:"守護代理人",                 en:"Guardian Agent",                     domain:"mgmt", stage:1, years:"5y",  t:.22, focus:"代理式監督", sum:"確保行動與政策、意圖、價值一致的監督代理人。"},
+  {zh:"情境圖",                     en:"Context Graphs",                     domain:"dev",  stage:1, years:"6y",  t:.16, focus:"情境建模", sum:"以動態圖譜連結資料、行動與目標。"},
+  {zh:"世界模型",                   en:"World Models",                       domain:"dev",  stage:1, years:"6y",  t:.11, focus:"未來模擬", sum:"代理人用以預測與推演可能未來的模型。"},
+  {zh:"無程式碼代理人建構工具",      en:"No-Code Agent Builders",             domain:"dev",  stage:1, years:"3y",  t:.24, focus:"民主化", sum:"讓業務與公民開發者建立代理人的平台。"},
+  {zh:"代理人體驗",                 en:"Agent Experience",                   domain:"hum",  stage:1, years:"4y",  t:.13, focus:"代理人 UX 新學科", sum:"設計給代理人使用的環境、工作流與介面。"},
+  {zh:"代理人市集",                 en:"Agent Marketplace",                  domain:"dev",  stage:1, years:"4y",  t:.20, focus:"發現／評估／採購", sum:"可發現、評估與運作代理人的生態市集。"},
+  {zh:"持續學習",                   en:"Continual Learning",                 domain:"mgmt", stage:1, years:"5y",  t:.10, focus:"環境變動適應", sum:"代理人隨環境與目標變動持續更新能力。"},
+  {zh:"代理式瀏覽器",               en:"Agentic Browser",                    domain:"hum",  stage:1, years:"6y",  t:.14, focus:"資訊中介", sum:"由代理人策展與代操作的瀏覽介面。"},
+  {zh:"電腦使用",                   en:"Computer Use for AI Agents",         domain:"dev",  stage:1, years:"5y",  t:.26, focus:"GUI 直接操作", sum:"代理人繞過 API，直接操作人類使用者介面。"},
+  {zh:"代理式商務",                 en:"Agentic Commerce",                   domain:"use",  stage:1, years:"6y",  t:.08, focus:"自主交易", sum:"代理人代表使用者或自行採購、交易、決策。"},
+  {zh:"機器客戶",                   en:"Machine Customers",                  domain:"use",  stage:1, years:"7y",  t:.06, focus:"非人類需求端", sum:"能自主進行交易的新類經濟行動者。"},
+  {zh:"具身 AI",                   en:"Embodied AI",                        domain:"use",  stage:1, years:"10y+",t:.04, focus:"實體世界具身", sum:"融合感知、動作、認知的實體具身智慧。"},
+  {zh:"多功能機器人",               en:"Polyfunctional Robots",              domain:"use",  stage:1, years:"8y",  t:.12, focus:"通用勞動力", sum:"可執行多任務的通用型實體機器人。"},
+  {zh:"代理式 AI 的 FinOps",         en:"FinOps for Agentic AI",              domain:"mgmt", stage:1, years:"5y",  t:.19, focus:"成本紀律", sum:"為代理人不可預測的運算成本帶來財務治理。"},
+  {zh:"AI 編碼代理人",               en:"AI Coding Agents",                   domain:"use",  stage:4, years:"2y",  t:.74, focus:"軟體工程生產力", sum:"已顯著落地的軟體工程代理人。"},
+  {zh:"企業 AI 助理",                en:"Enterprise AI Assistants",           domain:"use",  stage:4, years:"2y",  t:.78, focus:"知識工作", sum:"已規模化採用的企業級 AI 助理。"}
+];
+
+/* =========================================================
+   Stage label helpers (used by ledger)
+   ========================================================= */
+
+function stageName(s){
+  return ["", "Innovation Trigger", "Peak of Expectations", "Trough of Disillusionment", "Slope of Enlightenment", "Plateau of Productivity"][s];
+}
+
+/* =========================================================
+   Ledger rendering
+   ========================================================= */
+const items = document.getElementById('items');
+const domainName = {dev:"Agent Development", int:"Integration & Deployment", hum:"Human Interaction", mgmt:"Agent Management", use:"Use Cases"};
+
+INNOV
+  .slice()
+  .sort((a,b) => a.stage - b.stage || a.years.localeCompare(b.years))
+  .forEach((d, i) => {
+    const li = document.createElement('li');
+    li.className = 'item';
+    li.dataset.domain = d.domain;
+    li.dataset.text = (d.zh + ' ' + d.en + ' ' + d.focus + ' ' + d.sum).toLowerCase();
+    li.innerHTML = `
+      <div class="idx">${String(i+1).padStart(2,'0')}</div>
+      <div class="name">${d.zh}<span class="en">${d.en}</span></div>
+      <div class="domain-tag">${domainName[d.domain]}</div>
+      <div class="summary">${d.focus}</div>
+      <div class="stage-cell"><span class="stage s${d.stage}">${stageName(d.stage)}</span></div>
+      <div class="years">${d.years.includes('+') ? `<em>${d.years}</em>` : d.years}</div>
+    `;
+    items.appendChild(li);
+  });
+
+/* Filters */
+const state = {domain: "all", q: ""};
+const chips = document.querySelectorAll('.ledger .chip[data-filter="domain"]');
+chips.forEach(btn => btn.addEventListener('click', () => {
+  chips.forEach(b => b.setAttribute('aria-pressed', 'false'));
+  btn.setAttribute('aria-pressed', 'true');
+  state.domain = btn.dataset.value;
+  apply();
+}));
+document.getElementById('search').addEventListener('input', (e) => {
+  state.q = e.target.value.trim().toLowerCase();
+  apply();
+});
+function apply(){
+  const all = items.querySelectorAll('.item');
+  let n = 0;
+  all.forEach(el => {
+    const dmatch = state.domain === "all" || el.dataset.domain === state.domain;
+    const qmatch = !state.q || el.dataset.text.includes(state.q);
+    const show = dmatch && qmatch;
+    el.classList.toggle('hidden', !show);
+    if (show) n++;
+  });
+  document.getElementById('count').textContent = `顯示 ${n} / ${all.length} 項`;
+}
+apply();
+
+/* Reveal on scroll */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+}, {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
